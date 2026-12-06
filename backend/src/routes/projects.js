@@ -20,6 +20,27 @@ router.get('/', async (req, res) => {
   }
 });
 
+// Détail d'un projet avec ses membres
+router.get('/:id', async (req, res) => {
+  try {
+    const project = await Project.findByPk(req.params.id, {
+      include: [{
+        model: User,
+        as: 'members',
+        attributes: ['id', 'name', 'email'],
+        through: { attributes: [] }
+      }]
+    });
+    if (!project) return res.status(404).json({ message: 'Projet introuvable' });
+    const allowed = project.ownerId === req.user.id ||
+      project.members.some((m) => m.id === req.user.id);
+    if (!allowed) return res.status(403).json({ message: 'Interdit' });
+    res.json(project);
+  } catch (e) {
+    res.status(500).json({ message: 'Erreur serveur' });
+  }
+});
+
 // Créer un projet
 router.post('/', async (req, res) => {
   try {
