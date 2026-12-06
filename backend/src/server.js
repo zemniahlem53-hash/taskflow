@@ -1,6 +1,7 @@
 require('dotenv').config();
-const app = require('./app');
-const sequelize = require('./db');
+const app = require('./app'); 
+const sequelize = require('./db'); //déclenche la création des tables.
+require('./models');
 
 const PORT = process.env.PORT || 5000;
 
