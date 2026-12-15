@@ -60,7 +60,7 @@ export default function Dashboard() {
   return (
     <div style={{ maxWidth: 700, margin: '40px auto', padding: '0 16px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h2>Tableau de bord</h2>
+<h2>Tableau de bord TaskFlow v2</h2>
         <div>
           <span style={{ marginRight: 12 }}>Bienvenue {user.name}</span>
           <button onClick={logout}>Se déconnecter</button>
