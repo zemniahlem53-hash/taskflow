@@ -14,6 +14,7 @@ services:
       retries: 10
 
   backend:
+    image: ahlemzm/taskflow-backend:latest
     build: ./backend
     environment:
       PORT: 5000
@@ -30,6 +31,7 @@ services:
         condition: service_healthy
 
   frontend:
+    image: ahlemzm/taskflow-frontend:latest
     build: ./frontend
     ports:
       - "3000:80"
